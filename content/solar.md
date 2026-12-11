@@ -80,7 +80,7 @@ This blog is powered by a small solar system with battery storage in Athens, Gre
     };
   }
 
-  fetch('/api/solar-today.json?' + Date.now())
+  fetch('/api/solar-today.json', { cache: 'no-store' })
     .then(function(r) { return r.json(); })
     .then(function(d) {
       // Show timestamp on chart titles

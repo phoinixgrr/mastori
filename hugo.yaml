@@ -82,6 +82,12 @@ outputs:
     - HTML
     - RSS
     - JSON
+  # No per-tag / taxonomy RSS feeds: ~100 of them were taking Googlebot's
+  # crawl budget away from new posts. /index.xml and /posts/index.xml stay.
+  taxonomy:
+    - HTML
+  term:
+    - HTML
 
 markup:
   highlight:

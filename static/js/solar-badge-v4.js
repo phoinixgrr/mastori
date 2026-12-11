@@ -1,5 +1,5 @@
 (function() {
-  fetch('/api/solar-status.json?' + Date.now())
+  fetch('/api/solar-status.json', { cache: 'no-store' })
     .then(function(r) { return r.json(); })
     .then(function(d) {
       // Footer badge

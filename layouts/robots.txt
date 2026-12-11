@@ -1,0 +1,13 @@
+User-agent: *
+{{- if hugo.IsProduction | or (eq .Site.Params.env "production") }}
+Allow: /
+# Live solar JSON for the footer badge and /solar/ charts: not content, and
+# Googlebot fetched it on every page render, eating the site's crawl budget.
+Disallow: /api/
+# Per-tag RSS feeds are no longer generated (see outputs in hugo.yaml); keep
+# Googlebot off the URLs it already knows.
+Disallow: /tags/*/index.xml
+{{- else }}
+Disallow: /
+{{- end }}
+Sitemap: {{ "sitemap.xml" | absURL }}
