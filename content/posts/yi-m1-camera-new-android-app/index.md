@@ -64,8 +64,7 @@ Turning mobile data off made it work. That's a workaround, not a fix.
 
 ## Letting AI do the digging
 
-I didn't feel like spending weeks reading decompiled Java, so I handed the job to [Claude Code](https://claude.com/claude-code), an AI coding agent that runs
-in the terminal, with the phone plugged in over USB.
+I didn't want to spend weeks reading decompiled Java, so I gave the job to Claude Code and plugged the phone in over USB.
 
 It decompiled the APK, read through the code, and worked out how the camera talks to the app.
 It cross-checked that against what others had already reverse engineered:
