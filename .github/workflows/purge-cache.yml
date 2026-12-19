@@ -23,9 +23,13 @@ concurrency:
 
 jobs:
   purge:
+    # Only in this repo (never a fork), and only after a push to main was built:
+    # builds of pull requests are skipped, so their code never runs next to the
+    # token. workflow_run always uses the workflow file from main.
     if: >-
+      github.repository == 'phoinixgrr/mastori' && (
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
