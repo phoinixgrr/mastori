@@ -1,0 +1,79 @@
+name: Purge Cloudflare cache
+
+# Cloudflare caches the site's HTML for a day, so a new post doesn't show on the
+# homepage until the cache expires. After a push to main has been built, this
+# waits for the origin to serve the new build, then purges the zone's cache.
+#
+# Needs one repository secret, CLOUDFLARE_API_TOKEN: an API token with only
+# "Zone > Cache Purge > Purge" on the mastori.dev zone. No code from the repo is
+# checked out or run here, and the token is used in a single curl call.
+
+on:
+  workflow_run:
+    workflows: ["Build & Validate"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: purge-cache
+  cancel-in-progress: true
+
+jobs:
+  purge:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ZONE_ID: 0b6069f850e062bb6e185a48dbf5476d
+      SITE: https://www.mastori.dev
+      # When the push happened: the time the build run for it was created.
+      PUSHED_AT: ${{ github.event.workflow_run.created_at }}
+    steps:
+      - name: Wait for the origin to serve the new build
+        if: github.event_name == 'workflow_run'
+        run: |
+          pushed=$(date -u -d "$PUSHED_AT" +%s)
+          echo "Push at $PUSHED_AT; waiting for origin files newer than that."
+          # A cache-busting query string makes Cloudflare fetch from the origin.
+          for i in $(seq 1 60); do
+            newest=0
+            for p in / /sitemap.xml /index.xml; do
+              lm=$(curl -sS -o /dev/null -D - "$SITE$p?cb=$(date +%s%N)" \
+                | tr -d '\r' | sed -n 's/^last-modified: //Ip')
+              [ -n "$lm" ] && t=$(date -u -d "$lm" +%s) && [ "$t" -gt "$newest" ] && newest=$t
+            done
+            if [ "$newest" -ge "$pushed" ]; then
+              echo "Origin rebuilt at $(date -u -d @"$newest" +%FT%TZ)."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::warning::Origin did not show a newer build within 15 minutes; purging anyway."
+
+      - name: Purge everything
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CF_TOKEN" ]; then
+            echo "::error::Repository secret CLOUDFLARE_API_TOKEN is not set."
+            exit 1
+          fi
+          resp=$(curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}')
+          if [ "$(echo "$resp" | jq -r .success)" != "true" ]; then
+            echo "::error::Purge failed: $(echo "$resp" | jq -c .errors)"
+            exit 1
+          fi
+          echo "Cache purged."
+
+      - name: Check the homepage comes from the new build
+        run: |
+          sleep 5
+          curl -sS -o /dev/null -D - "$SITE/" | tr -d '\r' \
+            | grep -iE '^(cf-cache-status|last-modified|age):' || true
