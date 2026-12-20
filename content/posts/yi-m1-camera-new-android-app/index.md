@@ -106,26 +106,47 @@ The whole protocol is written up in the repo's
 
 ## M1 Revive
 
-The result is **M1 Revive**. It's 2.4 MB (the old app was 23 MB), with no account and no
-tracking.
+The result is **M1 Revive**. No account, no cloud, no tracking.
+
+Version 1.0 goes further than YI's app ever did: focus peaking, false colour, subject tracking, a
+smile shutter, star trails. It's about 21 MB, most of it face detection that runs on the phone
+(the old app was 23 MB).
 
 {{< gallery >}}
-  <img src="welcome.png" class="grid-w20" alt="Welcome screen" />
-  <img src="remote.png" class="grid-w20" alt="Live view with grid and histogram" />
-  <img src="photos.png" class="grid-w20" alt="Photos on the card, grouped by day" />
-  <img src="share.png" class="grid-w20" alt="Quick share or original" />
-  <img src="edit.png" class="grid-w20" alt="Quick editor" />
+  <img src="welcome.png" class="grid-w25" alt="Connect screen" />
+  <img src="remote.png" class="grid-w25" alt="Live view with focus peaking, focus meter and exposure meter" />
+  <img src="exposure.png" class="grid-w25" alt="EV slider over the live view" />
+  <img src="modes.png" class="grid-w25" alt="Exposure modes explained in plain words" />
+  <img src="false-colour.png" class="grid-w25" alt="False colour exposure map" />
+  <img src="tracking.png" class="grid-w25" alt="Subject tracking box on the live view" />
+  <img src="assists.png" class="grid-w25" alt="Assists, face detection, smile and motion shutter" />
+  <img src="more.png" class="grid-w25" alt="Timer, time-lapse, bracketing and scenes" />
+  <img src="photos.png" class="grid-w25" alt="Photos on the card, grouped by day" />
+  <img src="create.png" class="grid-w25" alt="Create from photos: time-lapse video, HDR, star trails, smooth long exposure" />
+  <img src="share.png" class="grid-w25" alt="Quick share or original" />
+  <img src="edit.png" class="grid-w25" alt="Quick editor" />
 {{< /gallery >}}
 
 *The photos on my card are family pictures, so they're blurred in the screenshots.*
 
-- **One-tap connect.** Bluetooth finds the camera, and the phone joins its Wi-Fi by itself.
-- **Remote.** Live view, tap to focus, every setting, and the volume keys as a shutter button.
-- **Extras the old app never had.** Self-timer, time-lapse, exposure bracketing, grid and
-  histogram, and auto-save of each new shot to the phone.
+- **One-tap connect.** Bluetooth finds the camera, and the phone joins its Wi-Fi by itself. With
+  the app open, switching the camera on is enough.
+- **Remote.** Live view, every setting on one screen, an EV slider, tap to focus, and the volume
+  keys as a shutter button. Self-timer, time-lapse, bracketing and one-tap scenes.
+- **Assists.** Focus peaking with a focus meter for manual lenses, zebras, false colour, and an
+  exposure meter that tells you in words when a shot is too dark or the highlights are gone.
+- **Smart shooting, on the phone.** Face autofocus, a smile shutter that waits for open eyes,
+  subject tracking (press and hold anything), and a motion shutter like a trail camera.
 - **Photos.** Browse the card by day, save new ones in one tap, and share to Viber, WhatsApp or
   Messenger. *Quick share* sends a 2048 px copy, which is about ten times smaller.
+- **Create.** Turn a burst into a time-lapse MP4, an HDR merge, star trails, or a silky long
+  exposure.
 - **Quick edits.** Crop for Instagram, rotate, warm it up, then share.
+
+Two things the app can't fix, because they're in the camera. Live view stutters when neighbours'
+Wi-Fi crowds channel 11, which the camera can't leave; the app now says so instead of leaving you
+guessing. And once the camera has autofocused, its focus ring stops working in manual focus until
+it restarts. YI's app has the same bug. M1 Revive spots it and offers to restart the camera for you.
 
 ## Get it
 
